@@ -1,6 +1,6 @@
 # Every Day Calendar
 
-[Open the calendar](https://kissgyorgy.me/every-day-calendar/) and tap a date to light it up. Tap it again to undo. With the board focused, use the arrow keys to move between dates and Space to toggle a light.
+[Open the calendar](https://every-day-calendar.kissgyorgy.me/) and tap a date to light it up. Tap it again to undo. With the board focused, use the arrow keys to move between dates and Space to toggle a light.
 
 ![Walnut year view with amber lights](screenshot.webp)
 
@@ -15,5 +15,6 @@ For local development, run `devenv up` to install dependencies and start Vite. W
 - `bun test` runs the calendar tests.
 - `bun run build` creates the static site in `build/`.
 - `bun run preview` serves that build locally.
+- `just deploy` tests, builds, and publishes the calendar to `nixstinger` over SSH using rsync. Run `devenv shell just deploy` from outside the development shell.
 
 The [CC0](https://creativecommons.org/publicdomain/zero/1.0/) recordings used for Walnut are [Wood Knock by Mrguff](https://freesound.org/people/Mrguff/sounds/369710/) and [Board Game Pieces by taure](https://freesound.org/people/taure/sounds/555190/). Lake uses [Water Drip Free by AardsReal](https://freesound.org/people/AardsReal/sounds/842164/) (also CC0).

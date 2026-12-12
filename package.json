@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "packageManager": "bun@1.4.5",
-  "homepage": "https://kissgyorgy.me/every-day-calendar/",
+  "homepage": "https://every-day-calendar.kissgyorgy.me/",
   "scripts": {
     "dev": "bun --bun vite",
     "build": "bun --bun vite build",
