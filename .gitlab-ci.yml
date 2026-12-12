@@ -1,11 +1,11 @@
 pages:
   stage: deploy
-  image: node:26-alpine
+  image: oven/bun:1.4.5
   script:
-    - yarn install
-    - yarn build
-    - rm -rf public/*
-    - mv build/* public
+    - bun install --frozen-lockfile
+    - bun run build
+    - mv public public-source
+    - mv build public
   environment:
     name: production
     url: https://kissgyorgy.me/every-day-calendar/
