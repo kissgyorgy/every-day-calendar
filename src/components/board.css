@@ -333,8 +333,8 @@
 
 @media (max-width: 1060px) {
   .board.year {
-    --diameter: max(17px, 3.45cqw);
-    min-height: 690px;
+    --diameter: max(16px, 3.55cqw);
+    min-height: 658px;
   }
 }
 
@@ -343,7 +343,11 @@
     --diameter: min(5.8cqw, 21px);
     --digit: clamp(10px, 3cqw, 12px);
     --fixture: 6px;
-    height: 841px;
+    aspect-ratio: auto;
+  }
+
+  .year .days {
+    grid-template-rows: repeat(31, 25px);
   }
 
   .face {
