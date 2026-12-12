@@ -72,7 +72,7 @@ export default function Settings({
         title={rotateLabel}
         onClick={onRotate}
       >
-        <RotateCwSquare /> Rotate
+        <RotateCwSquare />
       </button>
       <div id="colors" popover="auto">
         <div>

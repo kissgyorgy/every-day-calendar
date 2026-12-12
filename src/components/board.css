@@ -6,12 +6,13 @@
   --pad: #432210a8;
   --number: #f7ddba;
   --fixture: 9px;
-  --diameter: 3.18cqw;
-  --digit: max(10px, 1.92cqw);
+  --diameter: min(6.15cqw, var(--board-height) * 0.024);
+  --digit: clamp(8px, min(3.45cqw, var(--board-height) * 0.014), 18px);
   --frame: 1.75cqw;
   --inset: 2.25cqw;
   --label-size: max(10px, 2.15cqw);
   width: var(--board-width);
+  height: var(--board-height, auto);
   aspect-ratio: var(--board-ratio);
   container-type: inline-size;
   border-radius: var(--corners, 4.2% / 2.9%);
@@ -418,10 +419,8 @@ header::after {
 
 @media (width < 860px) {
   .board {
-    --diameter: min(5.8cqw, 21px);
-    --digit: clamp(10px, 3cqw, 12px);
     --fixture: 6px;
-    --label-size: min(2.85cqw, 12px);
+    --label-size: clamp(8px, 2.78cqw, 13px);
     aspect-ratio: auto;
   }
 
@@ -433,23 +432,17 @@ header::after {
     margin: 1cqw 3cqw 0;
   }
 
-  [data-layout="vertical"] .days {
-    grid-template-rows: repeat(31, 25px);
-  }
-
   [data-layout="vertical"] .labels {
-    position: sticky;
-    top: 0;
-    z-index: 2;
-    backdrop-filter: blur(7px);
-    mask-image: linear-gradient(transparent, black 30% 70%, transparent);
     letter-spacing: 0;
-    padding-block: 4cqw 3cqw;
-    margin-bottom: 0;
+    margin: 2cqw 0 3cqw;
   }
 
-  [data-layout="vertical"] .day {
-    scroll-margin-top: 45px;
+  [data-layout="vertical"][data-theme="Simone"] .labels {
+    font-size: 3.18cqw;
+  }
+
+  [data-layout="vertical"][data-theme="Simone"] .day span {
+    max-width: 7cqw;
   }
 
   [data-layout="horizontal"] .board {

@@ -73,6 +73,13 @@
   }
 }
 
+@media (min-aspect-ratio: 11/10) {
+  [data-layout="vertical"]:not([data-theme="Lake"]) .scenery {
+    background-size: 107% 100%;
+    background-position: right center;
+  }
+}
+
 [data-theme="Ivory"] .scenery {
   filter: grayscale(0.95) brightness(1.035);
 }
@@ -140,26 +147,57 @@
   }
 }
 
+[data-theme="Lake"][data-layout="vertical"] .scenery {
+  background-image:
+    linear-gradient(#08293912, #00233280 45%, #0026343b 74%),
+    url("./images/lake.webp");
+}
+
+[data-theme="Lake"][data-layout="vertical"] h1 {
+  color: var(--ink);
+  --accent: #ffcd84;
+  text-shadow: 0 1px 5px #002331;
+}
+
+[data-theme="Lake"][data-layout="vertical"] .settings {
+  padding: 24px clamp(12px, var(--side) / 2 - 84px, 24px);
+  background: #062d3a80;
+  border-radius: 28px;
+  backdrop-filter: blur(10px);
+}
+
+[data-theme="Lake"][data-layout="vertical"] .scenery::before {
+  top: 72%;
+}
+
 @media (width < 860px) {
-  main[data-theme="Lake"] {
+  [data-theme="Lake"][data-layout="vertical"] .scenery {
+    background-size: cover;
+  }
+
+  [data-theme="Lake"][data-layout="vertical"] .settings {
+    padding: 16px 3px;
+  }
+
+  main[data-theme="Lake"][data-layout="horizontal"] {
     --lake-height: clamp(150px, 42vw, 260px);
     justify-content: flex-start;
   }
 
-  [data-theme="Lake"] h1 {
+  [data-theme="Lake"][data-layout="horizontal"] h1 {
     min-height: var(--lake-height);
     align-items: flex-start;
     padding-top: 0.8em;
   }
 
-  [data-theme="Lake"] .scenery {
+  [data-theme="Lake"][data-layout="horizontal"] .scenery {
     height: calc(var(--lake-height) * 1.27);
     background:
       linear-gradient(transparent 68%, #09394a),
       url("./images/lake.webp") center / 100% 100%;
   }
 
-  [data-theme="Lake"] .scenery::before {
+  [data-theme="Lake"][data-layout="horizontal"] .scenery::before {
     left: 16%;
     top: 44%;
     width: calc(var(--lake-height) * 0.24);

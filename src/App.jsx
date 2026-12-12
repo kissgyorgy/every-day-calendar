@@ -96,7 +96,11 @@ export default function App() {
     >
       <div className="scenery" aria-hidden="true" />
       <h1>
-        <Sunrise /> Every Day Calendar
+        <Sunrise />
+        <span>
+          Every Day <br />
+          Calendar
+        </span>
       </h1>
       <Board
         today={today}
