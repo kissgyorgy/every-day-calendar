@@ -101,17 +101,25 @@ main[data-layout="vertical"] {
   padding: 1.5dvh 0 2.5dvh;
 }
 
+main[data-theme="Simone"] {
+  --ink: #fff4d8;
+  --accent: #ffc361;
+  --paper: #153530;
+  background: #102c29;
+}
+
 main[data-theme="Ivory"] {
   --ink: #213f47;
   --accent: #38798a;
   --paper: #f8fcfb;
+  background: #f5f5ee;
 }
 
 main[data-theme="Dusk"] {
   --ink: #f3eddf;
   --accent: #9dc7ee;
   --paper: #233344;
-  background: #203046;
+  background: #0c1937;
 }
 
 main[data-theme="Lake"] {
@@ -128,12 +136,20 @@ main[data-theme="Lake"] {
   text-shadow: 0 1px 5px #fff9;
 }
 
-[data-theme="Lake"] .theme {
-  text-shadow: 0 1px 3px #00212a;
+main:not([data-theme="Walnut"]) .theme,
+:is([data-theme="Simone"], [data-theme="Ivory"], [data-theme="Dusk"]) h1 {
+  text-shadow: 0 1px 4px var(--paper);
 }
 
-[data-theme="Lake"] .tool:not(:hover) {
-  background: #09394a80;
+main:not([data-theme="Walnut"]) .tool {
+  background: color-mix(in srgb, var(--paper) 70%, transparent);
+}
+
+main[data-layout="vertical"]:not([data-theme="Walnut"]) .settings {
+  padding: 24px clamp(12px, var(--side) / 2 - 84px, 24px);
+  border-radius: 28px;
+  background: color-mix(in srgb, var(--paper) 60%, transparent);
+  backdrop-filter: blur(10px);
 }
 
 h1,
@@ -378,6 +394,10 @@ h1 br {
     background: var(--rule);
   }
 
+  main:not([data-theme="Walnut"]) .tool:hover {
+    background: var(--paper);
+  }
+
   .theme:hover,
   .color:hover {
     transform: translateY(-2px);
@@ -403,6 +423,10 @@ h1 br {
 
   [data-layout="vertical"] h1 br {
     display: none;
+  }
+
+  main[data-layout="vertical"]:not([data-theme="Walnut"]) .settings {
+    padding: 16px 3px;
   }
 
   [data-layout="vertical"] .settings {

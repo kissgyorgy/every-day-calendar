@@ -4,25 +4,33 @@
   z-index: -1;
   pointer-events: none;
   overflow: hidden;
-  background: url("./images/wall.webp") center / 100% 100% no-repeat;
 }
 
-/* Move the two edges of the photograph independently of the wall and board. */
 .scenery::before,
 .scenery::after {
   content: "";
   position: absolute;
+  inset: 0;
+}
+
+/* Move the two edges of the photograph independently of the wall and board. */
+[data-theme="Walnut"] .scenery {
+  background: url("./images/wall.webp") center / 100% 100% no-repeat;
+}
+
+[data-theme="Walnut"] .scenery::before,
+[data-theme="Walnut"] .scenery::after {
   inset: -2%;
   background: inherit;
 }
 
-.scenery::before {
+[data-theme="Walnut"] .scenery::before {
   mask-image: linear-gradient(to right, black 23%, transparent 35%);
   transform-origin: 4% 98%;
   animation: breeze 13s ease-in-out infinite;
 }
 
-.scenery::after {
+[data-theme="Walnut"] .scenery::after {
   mask-image: linear-gradient(to left, black 45%, transparent 60%);
   transform-origin: 100% 0;
   animation: breeze 19s -5s ease-in-out infinite reverse;
@@ -45,12 +53,12 @@
 }
 
 @media (max-aspect-ratio: 11/10) {
-  .scenery {
+  [data-theme="Walnut"] .scenery {
     background-size: cover;
     background-position: 35% center;
   }
 
-  .scenery::before {
+  [data-theme="Walnut"] .scenery::before {
     top: auto;
     height: 55vw;
     background-position: 26% bottom;
@@ -61,7 +69,7 @@
     );
   }
 
-  .scenery::after {
+  [data-theme="Walnut"] .scenery::after {
     bottom: auto;
     height: 58vw;
     background-position: right top;
@@ -74,19 +82,109 @@
 }
 
 @media (min-aspect-ratio: 11/10) {
-  [data-layout="vertical"]:not([data-theme="Lake"]) .scenery {
+  [data-layout="vertical"][data-theme="Walnut"] .scenery {
     background-size: 107% 100%;
     background-position: right center;
   }
 }
 
-[data-theme="Ivory"] .scenery {
-  filter: grayscale(0.95) brightness(1.035);
+/* Turn overhead photographs and their lighting together on tall screens. */
+:is([data-theme="Simone"], [data-theme="Ivory"]) .scenery {
+  container: tabletop / size;
+}
+
+@container tabletop (orientation: portrait) {
+  .scenery::before,
+  .scenery::after {
+    inset: 50% auto auto 50%;
+    width: 100cqh;
+    height: 100cqw;
+    translate: -50% -50%;
+    rotate: -90deg;
+  }
+}
+
+[data-theme="Simone"] .scenery::before {
+  background:
+    linear-gradient(#001b1f47, #00191790 44%, #00171980),
+    url("./images/workbench.webp") center / 100% 100%;
+}
+
+/* The lights are aligned with the three loose LEDs on the mat. */
+[data-theme="Simone"] .scenery::after {
+  --glow: #fff5b4 0%, #ffad2e99 27%, #ff740c33 57%, transparent 100%;
+  background:
+    radial-gradient(ellipse 2.4% 4.3% at 88.3% 7%, var(--glow)),
+    radial-gradient(ellipse 2% 3.6% at 89.2% 14.4%, var(--glow)),
+    radial-gradient(ellipse 2.2% 4% at 92% 18.6%, var(--glow));
+  opacity: 0.6;
+  animation: glow 5s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  from {
+    opacity: 0.25;
+  }
+  to {
+    opacity: 0.88;
+  }
+}
+
+[data-theme="Ivory"] .scenery::before {
+  background: url("./images/linen.webp") center / 100% 100%;
+  animation: billow 14s ease-in-out infinite alternate;
+}
+
+[data-theme="Ivory"] .scenery::after {
+  background: linear-gradient(transparent 18%, #ffffff73 44%, transparent 80%);
+}
+
+@keyframes billow {
+  from {
+    transform: scale(1.005);
+  }
+  to {
+    transform: scale(1.014, 1.02);
+  }
 }
 
 [data-theme="Dusk"] .scenery {
-  mix-blend-mode: luminosity;
-  filter: brightness(0.2) contrast(1.15);
+  background: url("./images/twilight.webp") center / 100% 100%;
+}
+
+[data-theme="Dusk"] .scenery::before {
+  inset: 7% 3% auto auto;
+  width: 1em;
+  aspect-ratio: 1;
+  font-size: clamp(18px, 2.7vw, 48px);
+  border-radius: 50%;
+  box-shadow: -0.22em 0.1em 0.02em #fff7dd;
+  filter: drop-shadow(0 0 0.22em #ffe8ac77);
+}
+
+[data-theme="Dusk"] .scenery::after {
+  --star: #fff 0.6px, #c0dcff73 1px, transparent 4px;
+  background:
+    radial-gradient(circle at 5% 21%, var(--star)),
+    radial-gradient(circle at 13% 8%, var(--star)),
+    radial-gradient(circle at 25% 12%, var(--star)),
+    radial-gradient(circle at 71% 5%, var(--star)),
+    radial-gradient(circle at 88% 11%, var(--star)),
+    radial-gradient(circle at 96% 28%, var(--star));
+  animation: glow 3.8s -2s ease-in-out infinite alternate;
+}
+
+[data-theme="Dusk"][data-layout="vertical"] .scenery {
+  background-image:
+    linear-gradient(transparent 25%, #08153499 60%, transparent 85%),
+    url("./images/twilight.webp");
+}
+
+@media (orientation: portrait) {
+  [data-theme="Dusk"] .scenery {
+    background-size: cover;
+    background-position: 12% center;
+  }
 }
 
 [data-theme="Lake"] .scenery {
@@ -98,10 +196,8 @@
 [data-theme="Lake"] .scenery::before {
   --shore: calc((100% - var(--board-width)) / 2);
   inset: 60% auto auto calc(var(--shore) / 2);
-  height: auto;
   width: min(100px, var(--shore) * 0.67);
   aspect-ratio: 120 / 175;
-  mask-image: none;
   z-index: 1;
   background: url("./images/sailboat.svg") center / contain no-repeat;
   transform-origin: 50% 65%;
@@ -130,8 +226,7 @@
 }
 
 [data-theme="Lake"] .scenery::after {
-  inset: 0;
-  height: auto;
+  background: inherit;
   mask-image: linear-gradient(transparent 51%, black 70%);
   transform-origin: bottom;
   opacity: 0.35;
@@ -159,13 +254,6 @@
   text-shadow: 0 1px 5px #002331;
 }
 
-[data-theme="Lake"][data-layout="vertical"] .settings {
-  padding: 24px clamp(12px, var(--side) / 2 - 84px, 24px);
-  background: #062d3a80;
-  border-radius: 28px;
-  backdrop-filter: blur(10px);
-}
-
 [data-theme="Lake"][data-layout="vertical"] .scenery::before {
   top: 72%;
 }
@@ -173,10 +261,6 @@
 @media (width < 860px) {
   [data-theme="Lake"][data-layout="vertical"] .scenery {
     background-size: cover;
-  }
-
-  [data-theme="Lake"][data-layout="vertical"] .settings {
-    padding: 16px 3px;
   }
 
   main[data-theme="Lake"][data-layout="horizontal"] {
