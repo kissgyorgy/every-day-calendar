@@ -11,7 +11,7 @@ import Board from "./components/Board"
 import Settings from "./components/Settings"
 import { midnight, monthDays, months, progress, toggleDay } from "./calendar"
 import { useMarkedDays, usePreference } from "./storage"
-import softPluck from "./soft-pluck.mp3"
+import { themes } from "./themes"
 
 function useToday() {
   const [today, setToday] = useState(() => midnight(new Date()))
@@ -83,15 +83,23 @@ export default function App() {
   const [position, setPosition] = useState(null)
   const [marked, setMarked] = useMarkedDays()
   const [view, setView] = usePreference("calendarType", "simone")
-  const [theme, setTheme] = usePreference("calendarTheme", "Walnut")
+  const [themeName, setThemeName] = usePreference(
+    "calendarTheme",
+    themes[0].name
+  )
+  const theme = themes.find(({ name }) => name === themeName) ?? themes[0]
   const [color, setColor] = usePreference("selectedColor", "")
   const [muteSetting, setMuteSetting] = usePreference("muted", "false")
   const sounds = useRef([])
   const muted = muteSetting === "true"
 
   useEffect(() => {
-    if (muted) sounds.current.forEach((sound) => sound.pause())
-  }, [muted])
+    const clips = sounds.current
+    return () => {
+      clips.forEach((clip) => clip.pause())
+      clips.length = 0
+    }
+  }, [theme, muted])
 
   const monthly = view === "day"
   const visible = position ?? today
@@ -111,11 +119,11 @@ export default function App() {
     setMarked(toggleDay(marked, date))
     if (muted || marked.has(date.getTime())) return
 
-    // Let each pluck fade naturally without piling up sound on rapid taps.
+    // Let notes fade naturally without piling up sound on rapid taps.
     let sound = sounds.current.find((clip) => clip.paused)
     if (!sound) {
       if (sounds.current.length >= 3) return
-      sound = new Audio(softPluck)
+      sound = new Audio(theme.sound)
       sounds.current.push(sound)
     }
     sound.currentTime = 0
@@ -123,7 +131,7 @@ export default function App() {
   }
 
   return (
-    <main data-theme={theme} style={{ "--light": color || undefined }}>
+    <main data-theme={theme.name} style={{ "--light": color || undefined }}>
       <section className="controls" aria-label="Calendar controls">
         <header>
           <Sunrise />
@@ -173,8 +181,8 @@ export default function App() {
           </button>
         )}
         <Settings
-          theme={theme}
-          setTheme={setTheme}
+          theme={theme.name}
+          setTheme={setThemeName}
           color={color}
           setColor={setColor}
           muted={muted}

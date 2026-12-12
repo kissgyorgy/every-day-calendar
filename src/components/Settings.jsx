@@ -1,6 +1,6 @@
 import { Check, Palette, Volume2, VolumeX, X } from "lucide-react"
+import { themes } from "../themes"
 
-const themes = ["Walnut", "Simone", "Ivory", "Dusk"]
 const colors = {
   Default: "",
   Honey: "#ffb438",
@@ -23,7 +23,7 @@ export default function Settings({
   return (
     <div className="settings">
       <div role="group" aria-label="Theme" className="themes">
-        {themes.map((name) => (
+        {themes.map(({ name }) => (
           <button
             key={name}
             className="theme"
