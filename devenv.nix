@@ -1,6 +1,6 @@
 { pkgs, ... }:
 {
-  packages = with pkgs; [ git just ];
+  packages = with pkgs; [ git just openssh rsync ];
 
   languages.javascript = {
     enable = true;
