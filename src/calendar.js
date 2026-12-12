@@ -17,9 +17,11 @@ export function midnight(date) {
   return new Date(date.getFullYear(), date.getMonth(), date.getDate())
 }
 
-export function monthDays(year, month) {
-  const length = new Date(year, month + 1, 0).getDate()
-  return Array.from({ length }, (_, i) => new Date(year, month, i + 1))
+export function yearDays(year) {
+  return months.flatMap((_, month) => {
+    const length = new Date(year, month + 1, 0).getDate()
+    return Array.from({ length }, (_, i) => new Date(year, month, i + 1))
+  })
 }
 
 export function toggleDay(marked, date) {
@@ -29,23 +31,17 @@ export function toggleDay(marked, date) {
   return next
 }
 
-export function progress(days, marked, today) {
-  let count = 0
+export function bestStreak(marked, days) {
   let run = 0
   let best = 0
   for (const day of days) {
-    if (marked.has(day.getTime())) {
-      count++
-      run++
-      best = Math.max(best, run)
-    } else {
-      run = 0
-    }
+    run = marked.has(day.getTime()) ? run + 1 : 0
+    best = Math.max(best, run)
   }
+  return best
+}
 
-  const current = days[0] <= today && today <= days[days.length - 1]
-  if (!current) return { count, streak: best, current }
-
+export function currentStreak(marked, today) {
   // Keep yesterday's streak alive until today ends, including across New Year.
   const cursor = new Date(today)
   if (!marked.has(cursor.getTime())) cursor.setDate(cursor.getDate() - 1)
@@ -54,5 +50,5 @@ export function progress(days, marked, today) {
     streak++
     cursor.setDate(cursor.getDate() - 1)
   }
-  return { count, streak, current }
+  return streak
 }

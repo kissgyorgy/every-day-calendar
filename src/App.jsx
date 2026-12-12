@@ -1,15 +1,14 @@
 import { useEffect, useRef, useState } from "react"
-import {
-  CalendarDays,
-  Check,
-  ChevronLeft,
-  ChevronRight,
-  CircleCheck,
-  Flame,
-} from "lucide-react"
+import { ChevronLeft, ChevronRight, Flame } from "lucide-react"
 import Board from "./components/Board"
 import Settings from "./components/Settings"
-import { midnight, monthDays, months, progress, toggleDay } from "./calendar"
+import {
+  bestStreak,
+  currentStreak,
+  midnight,
+  toggleDay,
+  yearDays,
+} from "./calendar"
 import { useMarkedDays, usePreference } from "./storage"
 import { themes } from "./themes"
 
@@ -50,39 +49,10 @@ function Sunrise() {
   )
 }
 
-function Navigation({ year, month, monthly, setMonthly, move }) {
-  const period = monthly ? "month" : "year"
-  return (
-    <nav aria-label="Calendar navigation">
-      <div className={monthly ? "period monthly" : "period"}>
-        <button aria-label={`Previous ${period}`} onClick={() => move(-1)}>
-          <ChevronLeft />
-        </button>
-        <strong aria-live="polite">
-          {monthly && `${months[month].slice(0, 3)} `}
-          {year}
-        </strong>
-        <button aria-label={`Next ${period}`} onClick={() => move(1)}>
-          <ChevronRight />
-        </button>
-      </div>
-      <div className="view-switch">
-        <button aria-pressed={!monthly} onClick={() => setMonthly(false)}>
-          Year
-        </button>
-        <button aria-pressed={monthly} onClick={() => setMonthly(true)}>
-          Month
-        </button>
-      </div>
-    </nav>
-  )
-}
-
 export default function App() {
   const today = useToday()
-  const [position, setPosition] = useState(null)
+  const [selectedYear, setSelectedYear] = useState(null)
   const [marked, setMarked] = useMarkedDays()
-  const [view, setView] = usePreference("calendarType", "simone")
   const [themeName, setThemeName] = usePreference(
     "calendarTheme",
     themes[0].name
@@ -101,18 +71,15 @@ export default function App() {
     }
   }, [theme, muted])
 
-  const monthly = view === "day"
-  const visible = position ?? today
-  const year = visible.getFullYear()
-  const month = visible.getMonth()
-  const days = monthly
-    ? monthDays(year, month)
-    : months.flatMap((_, i) => monthDays(year, i))
-  const { count, streak, current } = progress(days, marked, today)
-  const done = marked.has(today.getTime())
+  const year = selectedYear ?? today.getFullYear()
+  const days = yearDays(year)
+  const current = year === today.getFullYear()
+  const streak = current
+    ? currentStreak(marked, today)
+    : bestStreak(marked, days)
 
-  function move(step) {
-    setPosition(new Date(year, month + (monthly ? step : step * 12), 1))
+  function changeYear(nextYear) {
+    setSelectedYear(nextYear === today.getFullYear() ? null : nextYear)
   }
 
   function toggle(date) {
@@ -132,69 +99,38 @@ export default function App() {
 
   return (
     <main data-theme={theme.name} style={{ "--light": color || undefined }}>
-      <section className="controls" aria-label="Calendar controls">
-        <header>
-          <Sunrise />
-          <h1>
-            Every Day <br />
-            Calendar
-          </h1>
-        </header>
-        <Navigation
-          year={year}
-          month={month}
-          monthly={monthly}
-          setMonthly={(value) => setView(value ? "day" : "simone")}
-          move={move}
-        />
-        <div className="stats" aria-live="polite">
-          <div>
-            <CircleCheck />
-            <strong>
-              {count} <small>/ {days.length}</small>
-            </strong>
-            <span>Days marked</span>
-          </div>
-          <div>
-            <Flame />
-            <strong>
-              {streak} <small>{streak === 1 ? "day" : "days"}</small>
-            </strong>
-            <span>{current ? "Current" : "Best"} streak</span>
-          </div>
-        </div>
-        {current ? (
+      <header>
+        <h1>
+          <Sunrise /> Every Day Calendar
+        </h1>
+        <nav aria-label="Year">
           <button
-            className="today"
-            aria-pressed={done}
-            onClick={() => toggle(today)}
+            aria-label="Previous year"
+            onClick={() => changeYear(year - 1)}
           >
-            <Check />
-            {done ? "Today marked" : "Mark today"}
-            <span>
-              {months[today.getMonth()].slice(0, 3)} {today.getDate()}
-            </span>
+            <ChevronLeft />
           </button>
-        ) : (
-          <button className="today" onClick={() => setPosition(null)}>
-            <CalendarDays /> Back to today
+          <strong aria-live="polite">{year}</strong>
+          <button aria-label="Next year" onClick={() => changeYear(year + 1)}>
+            <ChevronRight />
           </button>
-        )}
-        <Settings
-          theme={theme.name}
-          setTheme={setThemeName}
-          color={color}
-          setColor={setColor}
-          muted={muted}
-          toggleMute={() => setMuteSetting(String(!muted))}
-        />
-      </section>
-      <Board
-        days={days}
-        today={today}
-        marked={marked}
-        monthly={monthly}
-        toggle={toggle}
+        </nav>
+        <div className="streak" aria-live="polite">
+          <Flame />
+          <span>{current ? "Current" : "Best"} streak</span>
+          <strong>
+            {streak} {streak === 1 ? "day" : "days"}
+          </strong>
+        </div>
+      </header>
+      <Board days={days} today={today} marked={marked} toggle={toggle} />
+      <Settings
+        theme={theme.name}
+        setTheme={setThemeName}
+        color={color}
+        setColor={setColor}
+        muted={muted}
+        toggleMute={() => setMuteSetting(String(!muted))}
       />
     </main>
   )

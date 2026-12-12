@@ -6,10 +6,10 @@
   --pad: #432210a8;
   --number: #f7ddba;
   --fixture: 9px;
-  --diameter: 3.55cqw;
-  --digit: max(10.5px, 2.04cqw);
+  --diameter: 3.16cqw;
+  --digit: max(10px, 1.89cqw);
   width: var(--board-width);
-  aspect-ratio: 0.69;
+  aspect-ratio: var(--board-ratio);
   container-type: inline-size;
   border-radius: 4.2% / 2.9%;
   background: linear-gradient(120deg, #f8c89226, #49190166), var(--wood);
@@ -30,7 +30,7 @@
   display: flex;
   flex-direction: column;
   height: 100%;
-  padding: 5.5cqw 5.6cqw 5cqw;
+  padding: 4.5cqw 5.6cqw 4cqw;
   border: 1.75cqw solid transparent;
   border-radius: inherit;
   background:
@@ -89,14 +89,10 @@
   grid-template-columns: repeat(12, 1fr);
 }
 
-.labels,
-.month-title {
+.labels {
   color: var(--label);
   text-shadow: 0 1px 2px #311000c2;
   text-align: center;
-}
-
-.labels {
   font-size: max(10px, 2.12cqw);
   font-weight: 650;
   line-height: 1.2;
@@ -114,6 +110,7 @@
   position: relative;
   color: var(--number);
   font-size: var(--digit);
+  line-height: 1;
   font-weight: 550;
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.02em;
@@ -187,34 +184,6 @@
   transform: scale(0.9);
 }
 
-.board.month {
-  --diameter: 9.1cqw;
-  --digit: max(12px, 3.25cqw);
-  aspect-ratio: 1;
-  border-radius: 4.2%;
-}
-
-.month-title {
-  font:
-    520 6.4cqw Newsreader,
-    serif;
-  margin: 3cqw 0 5cqw;
-}
-
-.month .labels,
-.month .days {
-  grid-template-columns: repeat(7, 1fr);
-}
-
-.month .labels {
-  font-size: max(10px, 2.5cqw);
-}
-
-.month .days {
-  grid-template-rows: none;
-  grid-auto-rows: 1fr;
-}
-
 [data-theme="Simone"] .board {
   --fixture: 6px;
   --rim: #b28959;
@@ -247,7 +216,9 @@
   --hex: polygon(50% 0, 94% 24%, 94% 76%, 50% 100%, 6% 76%, 6% 24%);
   position: relative;
   isolation: isolate;
-  width: calc(var(--diameter) * 1.04);
+  width: max(19px, var(--diameter) * 1.12);
+  height: calc(var(--diameter) * 1.04);
+  letter-spacing: -0.04em;
   border-radius: 0;
   clip-path: var(--hex);
   background: linear-gradient(125deg, #f4d28c, #a7773c);
@@ -268,7 +239,7 @@
   content: "";
   position: absolute;
   z-index: -1;
-  inset: 12%;
+  inset: 10%;
   background: color-mix(in srgb, var(--lamp) 50%, #311903);
   clip-path: var(--hex);
 }
@@ -291,7 +262,7 @@
   background: linear-gradient(135deg, #fcfaf4, #dedbd4) padding-box;
 }
 
-[data-theme="Ivory"] :is(.labels, .month-title) {
+[data-theme="Ivory"] .labels {
   text-shadow: none;
 }
 
@@ -331,22 +302,15 @@
   filter: grayscale(1);
 }
 
-@media (max-width: 1060px) {
-  .board.year {
-    --diameter: max(16px, 3.55cqw);
-    min-height: 658px;
-  }
-}
-
 @media (max-width: 860px) {
-  .board.year {
+  .board {
     --diameter: min(5.8cqw, 21px);
     --digit: clamp(10px, 3cqw, 12px);
     --fixture: 6px;
     aspect-ratio: auto;
   }
 
-  .year .days {
+  .days {
     grid-template-rows: repeat(31, 25px);
   }
 
@@ -354,7 +318,7 @@
     padding-inline: 3.2cqw;
   }
 
-  .year .labels {
+  .labels {
     position: sticky;
     top: 0;
     z-index: 2;
@@ -366,7 +330,7 @@
     margin-bottom: 0;
   }
 
-  .year .day {
+  .day {
     scroll-margin-top: 45px;
   }
 }

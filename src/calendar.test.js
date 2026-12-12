@@ -1,11 +1,12 @@
 import { expect, test } from "bun:test"
-import { monthDays, progress, toggleDay } from "./calendar"
+import { bestStreak, currentStreak, toggleDay, yearDays } from "./calendar"
 import { parseDays } from "./storage"
 
-test("February follows the displayed year, including century exceptions", () => {
-  expect(monthDays(2025, 1).length).toBe(28)
-  expect(monthDays(2024, 1).length).toBe(29)
-  expect(monthDays(2100, 1).length).toBe(28)
+test("the year grid includes February 29 only in leap years", () => {
+  expect(yearDays(2025).length).toBe(365)
+  expect(yearDays(2024).length).toBe(366)
+  expect(yearDays(2024)[59]).toEqual(new Date(2024, 1, 29))
+  expect(yearDays(2100)[59]).toEqual(new Date(2100, 2, 1))
 })
 
 test("saved timestamps map to one local day and toggles are year-specific", () => {
@@ -31,25 +32,18 @@ test("invalid storage entries do not create phantom dates", () => {
 })
 
 test("a current streak can span years and survives until the end of today", () => {
-  const january = monthDays(2026, 0)
   const marked = new Set([
     new Date(2025, 11, 31).getTime(),
-    january[0].getTime(),
+    new Date(2026, 0, 1).getTime(),
   ])
-  expect(progress(january, marked, january[1])).toEqual({
-    count: 1,
-    streak: 2,
-    current: true,
-  })
-  expect(progress(january, marked, january[2]).streak).toBe(0)
+  expect(currentStreak(marked, new Date(2026, 0, 2))).toBe(2)
+  expect(currentStreak(marked, new Date(2026, 0, 3))).toBe(0)
 })
 
-test("other periods show the longest run within the displayed dates", () => {
-  const march = monthDays(2025, 2)
-  const marked = new Set([8, 9, 10, 14].map((day) => march[day - 1].getTime()))
-  expect(progress(march, marked, new Date(2026, 2, 1))).toEqual({
-    count: 4,
-    streak: 3,
-    current: false,
-  })
+test("the best streak can cross months but stays within the displayed year", () => {
+  const marked = new Set(
+    [0, 1, 2, 30, 31, 32, 33].map((day) => new Date(2025, 0, day).getTime())
+  )
+  expect(bestStreak(marked, yearDays(2025))).toBe(4)
+  expect(bestStreak(marked, yearDays(2024))).toBe(1)
 })
