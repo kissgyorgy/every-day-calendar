@@ -11,7 +11,7 @@ import Board from "./components/Board"
 import Settings from "./components/Settings"
 import { midnight, monthDays, months, progress, toggleDay } from "./calendar"
 import { useMarkedDays, usePreference } from "./storage"
-import ding from "./ding.mp3"
+import softPluck from "./soft-pluck.mp3"
 
 function useToday() {
   const [today, setToday] = useState(() => midnight(new Date()))
@@ -86,9 +86,13 @@ export default function App() {
   const [theme, setTheme] = usePreference("calendarTheme", "Walnut")
   const [color, setColor] = usePreference("selectedColor", "")
   const [muteSetting, setMuteSetting] = usePreference("muted", "false")
-  const audio = useRef(null)
-
+  const sounds = useRef([])
   const muted = muteSetting === "true"
+
+  useEffect(() => {
+    if (muted) sounds.current.forEach((sound) => sound.pause())
+  }, [muted])
+
   const monthly = view === "day"
   const visible = position ?? today
   const year = visible.getFullYear()
@@ -105,13 +109,17 @@ export default function App() {
 
   function toggle(date) {
     setMarked(toggleDay(marked, date))
-    if (muted || marked.has(date.getTime())) {
-      audio.current?.pause()
-      return
+    if (muted || marked.has(date.getTime())) return
+
+    // Let each pluck fade naturally without piling up sound on rapid taps.
+    let sound = sounds.current.find((clip) => clip.paused)
+    if (!sound) {
+      if (sounds.current.length >= 3) return
+      sound = new Audio(softPluck)
+      sounds.current.push(sound)
     }
-    audio.current ??= new Audio(ding)
-    audio.current.currentTime = 0
-    audio.current.play().catch(() => {})
+    sound.currentTime = 0
+    sound.play().catch(() => {})
   }
 
   return (
@@ -170,10 +178,7 @@ export default function App() {
           color={color}
           setColor={setColor}
           muted={muted}
-          toggleMute={() => {
-            audio.current?.pause()
-            setMuteSetting(String(!muted))
-          }}
+          toggleMute={() => setMuteSetting(String(!muted))}
         />
       </section>
       <Board
