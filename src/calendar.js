@@ -31,24 +31,18 @@ export function toggleDay(marked, date) {
   return next
 }
 
-export function bestStreak(marked, days) {
-  let run = 0
-  let best = 0
-  for (const day of days) {
-    run = marked.has(day.getTime()) ? run + 1 : 0
-    best = Math.max(best, run)
-  }
-  return best
-}
+export function adjacentDay(date, key, horizontal) {
+  const across = key === "ArrowLeft" || key === "ArrowRight"
+  if (!across && key !== "ArrowUp" && key !== "ArrowDown") return null
 
-export function currentStreak(marked, today) {
-  // Keep yesterday's streak alive until today ends, including across New Year.
-  const cursor = new Date(today)
-  if (!marked.has(cursor.getTime())) cursor.setDate(cursor.getDate() - 1)
-  let streak = 0
-  while (marked.has(cursor.getTime())) {
-    streak++
-    cursor.setDate(cursor.getDate() - 1)
+  const step = key === "ArrowLeft" || key === "ArrowUp" ? -1 : 1
+  const next = new Date(date)
+  if (across === horizontal) {
+    next.setDate(date.getDate() + step)
+  } else {
+    const month = date.getMonth() + step
+    const last = new Date(date.getFullYear(), month + 1, 0).getDate()
+    next.setMonth(month, Math.min(last, date.getDate()))
   }
-  return streak
+  return next.getFullYear() === date.getFullYear() ? next : null
 }

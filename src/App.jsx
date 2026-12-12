@@ -1,16 +1,16 @@
-import { useEffect, useRef, useState } from "react"
-import { ChevronLeft, ChevronRight, Flame } from "lucide-react"
+import { useEffect, useRef, useState, useSyncExternalStore } from "react"
 import Board from "./components/Board"
 import Settings from "./components/Settings"
-import {
-  bestStreak,
-  currentStreak,
-  midnight,
-  toggleDay,
-  yearDays,
-} from "./calendar"
+import { midnight, toggleDay } from "./calendar"
 import { useMarkedDays, usePreference } from "./storage"
 import { themes } from "./themes"
+
+const wideScreen = matchMedia("(min-width: 860px) and (orientation: landscape)")
+
+function watchScreen(onChange) {
+  wideScreen.addEventListener("change", onChange)
+  return () => wideScreen.removeEventListener("change", onChange)
+}
 
 function useToday() {
   const [today, setToday] = useState(() => midnight(new Date()))
@@ -51,7 +51,9 @@ function Sunrise() {
 
 export default function App() {
   const today = useToday()
-  const [selectedYear, setSelectedYear] = useState(null)
+  const wide = useSyncExternalStore(watchScreen, () => wideScreen.matches)
+  const [layout, setLayout] = usePreference("calendarLayout", "auto")
+  const horizontal = layout === "auto" ? wide : layout === "horizontal"
   const [marked, setMarked] = useMarkedDays()
   const [themeName, setThemeName] = usePreference(
     "calendarTheme",
@@ -71,17 +73,6 @@ export default function App() {
     }
   }, [theme, muted])
 
-  const year = selectedYear ?? today.getFullYear()
-  const days = yearDays(year)
-  const current = year === today.getFullYear()
-  const streak = current
-    ? currentStreak(marked, today)
-    : bestStreak(marked, days)
-
-  function changeYear(nextYear) {
-    setSelectedYear(nextYear === today.getFullYear() ? null : nextYear)
-  }
-
   function toggle(date) {
     setMarked(toggleDay(marked, date))
     if (muted || marked.has(date.getTime())) return
@@ -98,32 +89,21 @@ export default function App() {
   }
 
   return (
-    <main data-theme={theme.name} style={{ "--light": color || undefined }}>
-      <header>
-        <h1>
-          <Sunrise /> Every Day Calendar
-        </h1>
-        <nav aria-label="Year">
-          <button
-            aria-label="Previous year"
-            onClick={() => changeYear(year - 1)}
-          >
-            <ChevronLeft />
-          </button>
-          <strong aria-live="polite">{year}</strong>
-          <button aria-label="Next year" onClick={() => changeYear(year + 1)}>
-            <ChevronRight />
-          </button>
-        </nav>
-        <div className="streak" aria-live="polite">
-          <Flame />
-          <span>{current ? "Current" : "Best"} streak</span>
-          <strong>
-            {streak} {streak === 1 ? "day" : "days"}
-          </strong>
-        </div>
-      </header>
-      <Board days={days} today={today} marked={marked} toggle={toggle} />
+    <main
+      data-theme={theme.name}
+      data-layout={horizontal ? "horizontal" : "vertical"}
+      style={{ "--light": color || undefined }}
+    >
+      <h1>
+        <Sunrise /> Every Day Calendar
+      </h1>
+      <Board
+        today={today}
+        marked={marked}
+        toggle={toggle}
+        horizontal={horizontal}
+        onRotate={() => setLayout(horizontal ? "vertical" : "horizontal")}
+      />
       <Settings
         theme={theme.name}
         setTheme={setThemeName}

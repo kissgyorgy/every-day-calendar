@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test"
-import { bestStreak, currentStreak, toggleDay, yearDays } from "./calendar"
+import { adjacentDay, toggleDay, yearDays } from "./calendar"
 import { parseDays } from "./storage"
 
 test("the year grid includes February 29 only in leap years", () => {
@@ -31,19 +31,21 @@ test("invalid storage entries do not create phantom dates", () => {
   expect(parseDays(null).size).toBe(0)
 })
 
-test("a current streak can span years and survives until the end of today", () => {
-  const marked = new Set([
-    new Date(2025, 11, 31).getTime(),
-    new Date(2026, 0, 1).getTime(),
-  ])
-  expect(currentStreak(marked, new Date(2026, 0, 2))).toBe(2)
-  expect(currentStreak(marked, new Date(2026, 0, 3))).toBe(0)
+test("arrow keys follow the orientation of days and months", () => {
+  const date = new Date(2026, 2, 8)
+  const nextDay = new Date(2026, 2, 9)
+  const nextMonth = new Date(2026, 3, 8)
+  expect(adjacentDay(date, "ArrowRight", true)).toEqual(nextDay)
+  expect(adjacentDay(date, "ArrowDown", true)).toEqual(nextMonth)
+  expect(adjacentDay(date, "ArrowRight", false)).toEqual(nextMonth)
+  expect(adjacentDay(date, "ArrowDown", false)).toEqual(nextDay)
 })
 
-test("the best streak can cross months but stays within the displayed year", () => {
-  const marked = new Set(
-    [0, 1, 2, 30, 31, 32, 33].map((day) => new Date(2025, 0, day).getTime())
-  )
-  expect(bestStreak(marked, yearDays(2025))).toBe(4)
-  expect(bestStreak(marked, yearDays(2024))).toBe(1)
+test("keyboard navigation respects shorter months and year boundaries", () => {
+  const march = new Date(2024, 2, 31)
+  const february = new Date(2024, 1, 29)
+  expect(adjacentDay(march, "ArrowUp", true)).toEqual(february)
+  expect(adjacentDay(march, "ArrowLeft", false)).toEqual(february)
+  expect(adjacentDay(new Date(2024, 0, 1), "ArrowLeft", true)).toBe(null)
+  expect(adjacentDay(new Date(2024, 11, 31), "ArrowDown", false)).toBe(null)
 })
