@@ -1,0 +1,167 @@
+.scenery {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  background: url("./images/wall.webp") center / 100% 100% no-repeat;
+}
+
+/* Move the two edges of the photograph independently of the wall and board. */
+.scenery::before,
+.scenery::after {
+  content: "";
+  position: absolute;
+  inset: -2%;
+  background: inherit;
+}
+
+.scenery::before {
+  mask-image: linear-gradient(to right, black 23%, transparent 35%);
+  transform-origin: 4% 98%;
+  animation: breeze 13s ease-in-out infinite;
+}
+
+.scenery::after {
+  mask-image: linear-gradient(to left, black 45%, transparent 60%);
+  transform-origin: 100% 0;
+  animation: breeze 19s -5s ease-in-out infinite reverse;
+}
+
+@keyframes breeze {
+  0%,
+  100% {
+    transform: rotate(-0.4deg);
+  }
+  36% {
+    transform: rotate(0.65deg);
+  }
+  61% {
+    transform: rotate(-0.15deg);
+  }
+  78% {
+    transform: rotate(0.25deg);
+  }
+}
+
+@media (max-aspect-ratio: 11/10) {
+  .scenery {
+    background-size: cover;
+    background-position: 35% center;
+  }
+
+  .scenery::before {
+    top: auto;
+    height: 55vw;
+    background-position: 26% bottom;
+    mask-image: radial-gradient(
+      ellipse 32% 90% at bottom left,
+      black,
+      transparent
+    );
+  }
+
+  .scenery::after {
+    bottom: auto;
+    height: 58vw;
+    background-position: right top;
+    mask-image: radial-gradient(
+      ellipse 50% 80% at top right,
+      black,
+      transparent
+    );
+  }
+}
+
+[data-theme="Ivory"] .scenery {
+  filter: grayscale(0.95) brightness(1.035);
+}
+
+[data-theme="Dusk"] .scenery {
+  mix-blend-mode: luminosity;
+  filter: brightness(0.2) contrast(1.15);
+}
+
+[data-theme="Lake"] .scenery {
+  background:
+    linear-gradient(transparent 70%, #012330ad),
+    url("./images/lake.webp") center / 100% 100% no-repeat;
+}
+
+[data-theme="Lake"] .scenery::before {
+  --shore: calc((100% - var(--board-width)) / 2);
+  inset: 60% auto auto calc(var(--shore) / 2);
+  height: auto;
+  width: min(100px, var(--shore) * 0.67);
+  aspect-ratio: 120 / 175;
+  mask-image: none;
+  z-index: 1;
+  background: url("./images/sailboat.svg") center / contain no-repeat;
+  transform-origin: 50% 65%;
+  translate: -50% 0;
+  animation:
+    drift 24s ease-in-out infinite alternate,
+    bob 6s ease-in-out infinite alternate;
+}
+
+@keyframes drift {
+  from {
+    translate: -60% 0;
+  }
+  to {
+    translate: -40% 0;
+  }
+}
+
+@keyframes bob {
+  from {
+    transform: rotate(-1deg);
+  }
+  to {
+    transform: translateY(2px) rotate(1deg);
+  }
+}
+
+[data-theme="Lake"] .scenery::after {
+  inset: 0;
+  height: auto;
+  mask-image: linear-gradient(transparent 51%, black 70%);
+  transform-origin: bottom;
+  opacity: 0.35;
+  animation: ripple 8s ease-in-out infinite alternate;
+}
+
+@keyframes ripple {
+  from {
+    transform: scale(1.005);
+  }
+  to {
+    transform: scale(1.012, 1.019);
+  }
+}
+
+@media (width < 860px) {
+  main[data-theme="Lake"] {
+    --lake-height: clamp(150px, 42vw, 260px);
+    justify-content: flex-start;
+  }
+
+  [data-theme="Lake"] h1 {
+    min-height: var(--lake-height);
+    align-items: flex-start;
+    padding-top: 0.8em;
+  }
+
+  [data-theme="Lake"] .scenery {
+    height: calc(var(--lake-height) * 1.27);
+    background:
+      linear-gradient(transparent 68%, #09394a),
+      url("./images/lake.webp") center / 100% 100%;
+  }
+
+  [data-theme="Lake"] .scenery::before {
+    left: 16%;
+    top: 44%;
+    width: calc(var(--lake-height) * 0.24);
+  }
+}

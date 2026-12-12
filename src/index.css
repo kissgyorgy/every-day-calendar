@@ -1,3 +1,5 @@
+@import "./scenery.css";
+
 @font-face {
   font-family: "DM Sans";
   src: url("@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2");
@@ -96,23 +98,10 @@ main[data-layout="horizontal"] {
   );
 }
 
-main::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: url("./images/wall.webp") center / 100% 100% no-repeat;
-  transition: filter 250ms;
-}
-
 main[data-theme="Ivory"] {
   --ink: #213f47;
   --accent: #38798a;
   --paper: #f8fcfb;
-}
-
-[data-theme="Ivory"]::before {
-  filter: grayscale(0.95) brightness(1.035);
 }
 
 main[data-theme="Dusk"] {
@@ -122,9 +111,22 @@ main[data-theme="Dusk"] {
   background: #203046;
 }
 
-[data-theme="Dusk"]::before {
-  mix-blend-mode: luminosity;
-  filter: brightness(0.2) contrast(1.15);
+main[data-theme="Lake"] {
+  --ink: #fcf8ec;
+  --accent: #aa551d;
+  --paper: #103c47;
+  --rule: #fffffa61;
+  --muted: #f5faf9;
+  background: #09394a;
+}
+
+[data-theme="Lake"] h1 {
+  color: #173c48;
+  text-shadow: 0 1px 5px #fff9;
+}
+
+[data-theme="Lake"] .themes {
+  text-shadow: 0 1px 3px #00212a;
 }
 
 h1,
@@ -243,6 +245,10 @@ h1 {
   --sample: linear-gradient(130deg, #465b7c, #101828);
 }
 
+[data-swatch="Lake"] {
+  --sample: url("./images/ripples.webp") center / cover;
+}
+
 .tool {
   width: 40px;
   height: 40px;
@@ -329,13 +335,7 @@ h1 {
   }
 }
 
-@media (max-aspect-ratio: 3/2) {
-  main::before {
-    background-size: cover;
-  }
-}
-
-@media (max-width: 860px) {
+@media (width < 860px) {
   main[data-layout="vertical"] {
     --board-width: min(94vw, 510px);
   }
@@ -355,21 +355,6 @@ h1 {
 
   .themes::after {
     margin-right: 4px;
-  }
-
-  .theme {
-    width: 42px;
-    font-size: 12px;
-  }
-
-  .swatch {
-    width: 30px;
-    height: 30px;
-  }
-
-  .tool {
-    width: 36px;
-    height: 36px;
   }
 }
 

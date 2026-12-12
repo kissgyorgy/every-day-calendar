@@ -94,6 +94,7 @@ export default function App() {
       data-layout={horizontal ? "horizontal" : "vertical"}
       style={{ "--light": color || undefined }}
     >
+      <div className="scenery" aria-hidden="true" />
       <h1>
         <Sunrise /> Every Day Calendar
       </h1>

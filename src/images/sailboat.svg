@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 175">
+  <defs>
+    <linearGradient id="canvas">
+      <stop stop-color="#b9bab0"/>
+      <stop offset=".26" stop-color="#ffe9c1"/>
+      <stop offset=".84" stop-color="#fff5da"/>
+      <stop offset="1" stop-color="#d9c6a9"/>
+    </linearGradient>
+    <linearGradient id="jib">
+      <stop stop-color="#dec59f"/>
+      <stop offset=".5" stop-color="#ffebc5"/>
+      <stop offset="1" stop-color="#fffbea"/>
+    </linearGradient>
+    <linearGradient id="hull" x2="0" y2="1">
+      <stop stop-color="#895839"/>
+      <stop offset=".23" stop-color="#fff5cc"/>
+      <stop offset=".57" stop-color="#c0baa5"/>
+      <stop offset=".69" stop-color="#283e45"/>
+    </linearGradient>
+    <g id="boat">
+      <path d="M56 5v101M13 95l44 1" stroke="#47372c" stroke-width="1.5"/>
+      <path d="M20 107 56 6l51 97M55 32l34 73" fill="none" stroke="#5d4c3a" stroke-width=".65"/>
+      <path d="M55 11Q43 48 10 92L55 95Z" fill="url(#canvas)"/>
+      <path d="M58 14Q80 49 101 97L59 94Z" fill="url(#jib)"/>
+      <path d="m55 77-31-1m31-19H36m19-17H44m16 27 27 3M59 49l18 1" fill="none" stroke="#907b61" stroke-opacity=".35" stroke-width=".55"/>
+      <path d="m55 6-16 5 16 1" fill="#b45032"/>
+      <path d="M35 105l7-7h27l12 7" fill="#e2d7b6"/>
+      <path d="M42 101h7m3 0h8m3 0h5" stroke="#384c50" stroke-width="3"/>
+      <path d="M9 102q47 7 101-1l-14 12H20Z" fill="url(#hull)"/>
+    </g>
+    <mask id="wake">
+      <path d="M0 114h120M0 117h120M0 121h120M0 128h120M0 134h120M0 142h120M0 149h120M0 159h120" stroke="white" stroke-width="2"/>
+    </mask>
+  </defs>
+  <use href="#boat"/>
+  <g mask="url(#wake)" opacity=".38">
+    <use href="#boat" transform="translate(-2 176) scale(1 -.56)"/>
+  </g>
+  <path d="M4 113h104m-9 3h16m-88 5H6m68 4h16m-42 8H32" stroke="#fef5d6" stroke-width=".9" opacity=".62"/>
+</svg>
