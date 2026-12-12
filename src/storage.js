@@ -1,49 +1,56 @@
-import { useState } from "react"
+import { useEffect, useMemo, useState } from "react"
 import { midnight } from "./calendar"
 
-function read(key) {
-  try {
-    return localStorage.getItem(key)
-  } catch {
-    return null
-  }
-}
-
-function write(key, value) {
-  try {
-    localStorage.setItem(key, value)
-  } catch {
-    // Storage can be disabled. Keep the calendar usable for this session.
-  }
-}
-
 export function usePreference(key, fallback) {
-  const [value, setValue] = useState(() => read(key) ?? fallback)
-  return [
-    value,
-    (next) => {
-      setValue(next)
-      write(key, next)
-    },
-  ]
+  const [value, setValue] = useState(() => {
+    try {
+      return localStorage.getItem(key) ?? fallback
+    } catch {
+      return fallback
+    }
+  })
+
+  useEffect(() => {
+    function sync(event) {
+      if (event.key === key || event.key === null) {
+        setValue(event.newValue ?? fallback)
+      }
+    }
+    window.addEventListener("storage", sync)
+    return () => window.removeEventListener("storage", sync)
+  }, [key, fallback])
+
+  function save(next) {
+    setValue(next)
+    try {
+      localStorage.setItem(key, next)
+    } catch {
+      // Storage can be disabled. Keep the calendar usable for this session.
+    }
+  }
+
+  return [value, save]
 }
 
 export function parseDays(value) {
+  const marked = new Set()
+  let times
   try {
-    const times = JSON.parse(value)
-    return new Set(times.map((time) => midnight(new Date(time)).getTime()))
+    times = JSON.parse(value)
   } catch {
-    return new Set()
+    return marked
   }
+  if (!Array.isArray(times)) return marked
+  for (const time of times) {
+    if (!Number.isFinite(time)) continue
+    const date = midnight(new Date(time))
+    if (Number.isFinite(date.getTime())) marked.add(date.getTime())
+  }
+  return marked
 }
 
 export function useMarkedDays() {
-  const [days, setDays] = useState(() => parseDays(read("selectedDays")))
-  return [
-    days,
-    (next) => {
-      setDays(next)
-      write("selectedDays", JSON.stringify([...next]))
-    },
-  ]
+  const [stored, save] = usePreference("selectedDays", "[]")
+  const days = useMemo(() => parseDays(stored), [stored])
+  return [days, (next) => save(JSON.stringify([...next]))]
 }

@@ -3,6 +3,7 @@ pages:
   image: oven/bun:1.4.5
   script:
     - bun install --frozen-lockfile
+    - bun test
     - bun run build
     - mv public public-source
     - mv build public
