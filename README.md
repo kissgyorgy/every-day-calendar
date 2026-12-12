@@ -13,3 +13,5 @@ For local development, run `devenv up` to install dependencies and start Vite. W
 - `bun test` runs the calendar tests.
 - `bun run build` creates the static site in `build/`.
 - `bun run preview` serves that build locally.
+
+Walnut’s check-in sound blends two [CC0](https://creativecommons.org/publicdomain/zero/1.0/) recordings: [Wood Knock by Mrguff](https://freesound.org/people/Mrguff/sounds/369710/) and [Board Game Pieces by taure](https://freesound.org/people/taure/sounds/555190/).
