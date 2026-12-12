@@ -1,16 +1,15 @@
 # Every Day Calendar
 
-Every Day Calendar inspired by Simone Giertz's project: https://www.kickstarter.com/projects/simonegiertz/the-every-day-calendar
+[Open the calendar](https://kissgyorgy.me/every-day-calendar/) and tap a date to light it up. Tap it again to undo. Switch between Year and Month for a closer look, or use the arrow keys to move between dates and Space to toggle a light.
 
-It stores clicked days in `localStorage`.
+![Walnut year view with amber lights](screenshot.webp)
 
-It looks like this:  
-![Screenshot](screenshot.png)
+Choose Walnut, [Simone](simone.webp), Ivory, or Dusk below the calendar controls. Simone is inspired by the bamboo frame, black circuit board, and gold touch pads on [Simone Giertz’s physical calendar](https://yetch.studio/products/every-day-goal-calendar). The palette button changes the light color independently of the theme.
 
-You can use it as a mobile app by visiting
-https://kissgyorgy.me/every-day-calendar/ and using the "Add to Home Screen" button.
+Dates and preferences stay in your browser’s `localStorage`. Marks made in the old year view were saved under 2020 and are still available there. To use the [mobile view](mobile-screenshot.webp) as a standalone app, choose **Add to Home Screen** in your browser.
 
-You can add it multiple times with different names and they will have different
-`localStorage` objects, so you can use it to track different things:
+For local development, run `devenv up` to install dependencies and start Vite. With Bun installed directly, run `bun install --frozen-lockfile` and `bun run dev` instead.
 
-![Mobile screenshot](mobile-screenshot.jpg)
+- `bun test` runs the calendar tests.
+- `bun run build` creates the static site in `build/`.
+- `bun run preview` serves that build locally.
