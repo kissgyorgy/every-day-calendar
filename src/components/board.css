@@ -355,6 +355,7 @@
     top: 0;
     z-index: 2;
     backdrop-filter: blur(7px);
+    mask-image: linear-gradient(transparent, black 30% 70%, transparent);
     font-size: min(2.85cqw, 12px);
     letter-spacing: 0;
     padding-block: 4cqw 3cqw;

@@ -1,6 +1,6 @@
 import { Check, Palette, Volume2, VolumeX, X } from "lucide-react"
 
-export const themes = ["Walnut", "Simone", "Ivory", "Dusk"]
+const themes = ["Walnut", "Simone", "Ivory", "Dusk"]
 const colors = {
   Default: "",
   Honey: "#ffb438",

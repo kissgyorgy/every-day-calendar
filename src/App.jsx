@@ -8,7 +8,7 @@ import {
   Flame,
 } from "lucide-react"
 import Board from "./components/Board"
-import Settings, { themes } from "./components/Settings"
+import Settings from "./components/Settings"
 import { midnight, monthDays, months, progress, toggleDay } from "./calendar"
 import { useMarkedDays, usePreference } from "./storage"
 import ding from "./ding.mp3"
@@ -83,14 +83,16 @@ export default function App() {
   const [position, setPosition] = useState(null)
   const [marked, setMarked] = useMarkedDays()
   const [view, setView] = usePreference("calendarType", "simone")
-  const [theme, setTheme] = usePreference("calendarTheme", themes[0])
+  const [theme, setTheme] = usePreference("calendarTheme", "Walnut")
   const [color, setColor] = usePreference("selectedColor", "")
-  const [muted, setMuted] = usePreference("muted", "false")
+  const [muteSetting, setMuteSetting] = usePreference("muted", "false")
   const audio = useRef(null)
 
+  const muted = muteSetting === "true"
   const monthly = view === "day"
-  const year = (position ?? today).getFullYear()
-  const month = (position ?? today).getMonth()
+  const visible = position ?? today
+  const year = visible.getFullYear()
+  const month = visible.getMonth()
   const days = monthly
     ? monthDays(year, month)
     : months.flatMap((_, i) => monthDays(year, i))
@@ -103,7 +105,7 @@ export default function App() {
 
   function toggle(date) {
     setMarked(toggleDay(marked, date))
-    if (muted === "true" || marked.has(date.getTime())) {
+    if (muted || marked.has(date.getTime())) {
       audio.current?.pause()
       return
     }
@@ -167,10 +169,10 @@ export default function App() {
           setTheme={setTheme}
           color={color}
           setColor={setColor}
-          muted={muted === "true"}
+          muted={muted}
           toggleMute={() => {
             audio.current?.pause()
-            setMuted(String(muted !== "true"))
+            setMuteSetting(String(!muted))
           }}
         />
       </section>
