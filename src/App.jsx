@@ -102,9 +102,10 @@ export default function App() {
         marked={marked}
         toggle={toggle}
         horizontal={horizontal}
-        onRotate={() => setLayout(horizontal ? "vertical" : "horizontal")}
       />
       <Settings
+        horizontal={horizontal}
+        onRotate={() => setLayout(horizontal ? "vertical" : "horizontal")}
         theme={theme.name}
         setTheme={setThemeName}
         color={color}

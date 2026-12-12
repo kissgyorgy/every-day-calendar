@@ -1,4 +1,11 @@
-import { Check, Palette, Volume2, VolumeX, X } from "lucide-react"
+import {
+  Check,
+  Palette,
+  RotateCwSquare,
+  Volume2,
+  VolumeX,
+  X,
+} from "lucide-react"
 import { themes } from "../themes"
 
 const colors = {
@@ -18,7 +25,12 @@ export default function Settings({
   setColor,
   muted,
   toggleMute,
+  horizontal,
+  onRotate,
 }) {
+  const rotateLabel = horizontal
+    ? "Rotate board to vertical"
+    : "Rotate board to horizontal"
   const soundAction = muted ? "Enable sound" : "Mute sound"
   return (
     <div className="settings">
@@ -53,6 +65,14 @@ export default function Settings({
         popoverTarget="colors"
       >
         <Palette />
+      </button>
+      <button
+        className="tool rotate"
+        aria-label={rotateLabel}
+        title={rotateLabel}
+        onClick={onRotate}
+      >
+        <RotateCwSquare /> Rotate
       </button>
       <div id="colors" popover="auto">
         <div>

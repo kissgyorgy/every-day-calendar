@@ -1,20 +1,10 @@
-import { useMemo, useState } from "react"
-import { ChevronLeft, ChevronRight, RotateCwSquare } from "lucide-react"
+import { useMemo } from "react"
 import { adjacentDay, months, yearDays } from "../calendar"
 import "./board.css"
 
-export default function Board({ today, marked, toggle, horizontal, onRotate }) {
-  const [selectedYear, setSelectedYear] = useState(null)
-  const year = selectedYear ?? today.getFullYear()
+export default function Board({ today, marked, toggle, horizontal }) {
+  const year = today.getFullYear()
   const days = useMemo(() => yearDays(year), [year])
-  const tabStop = year === today.getFullYear() ? today : days[0]
-  const rotateLabel = horizontal
-    ? "Rotate board to vertical"
-    : "Rotate board to horizontal"
-
-  function changeYear(nextYear) {
-    setSelectedYear(nextYear === today.getFullYear() ? null : nextYear)
-  }
 
   function moveFocus(event, date) {
     const next = adjacentDay(date, event.key, horizontal)
@@ -32,29 +22,7 @@ export default function Board({ today, marked, toggle, horizontal, onRotate }) {
           <i />
           <i />
         </div>
-        <header>
-          <nav aria-label="Year">
-            <button
-              aria-label="Previous year"
-              onClick={() => changeYear(year - 1)}
-            >
-              <ChevronLeft />
-            </button>
-            <strong aria-live="polite">{year}</strong>
-            <button aria-label="Next year" onClick={() => changeYear(year + 1)}>
-              <ChevronRight />
-            </button>
-          </nav>
-          <button
-            className="rotate"
-            aria-label={rotateLabel}
-            title={rotateLabel}
-            onClick={onRotate}
-          >
-            <RotateCwSquare />
-            <span>Rotate</span>
-          </button>
-        </header>
+        <header>{year}</header>
         <div className="dates">
           <div className="labels" aria-hidden="true">
             {months.map((name) => (
@@ -64,6 +32,7 @@ export default function Board({ today, marked, toggle, horizontal, onRotate }) {
           <div className="days">
             {days.map((date) => {
               const time = date.getTime()
+              const current = time === today.getTime()
               const month = date.getMonth()
               const day = date.getDate()
               const label = `${months[month]} ${day}, ${year}`
@@ -74,9 +43,9 @@ export default function Board({ today, marked, toggle, horizontal, onRotate }) {
                   className="day"
                   aria-label={label}
                   title={label}
-                  aria-current={time === today.getTime() ? "date" : undefined}
+                  aria-current={current ? "date" : undefined}
                   aria-pressed={marked.has(time)}
-                  tabIndex={time === tabStop.getTime() ? 0 : -1}
+                  tabIndex={current ? 0 : -1}
                   style={{
                     gridColumn: horizontal ? day : month + 1,
                     gridRow: horizontal ? month + 1 : day,

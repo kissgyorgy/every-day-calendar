@@ -93,45 +93,28 @@ header,
 }
 
 header {
-  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
+  gap: 0.7em;
+  min-height: 36px;
   margin-bottom: 2cqw;
-}
-
-nav {
-  display: flex;
-  align-items: center;
-  gap: 0.45em;
   font-size: clamp(21px, 4.6cqw, 29px);
-  letter-spacing: 0.04em;
-  font-variant-numeric: tabular-nums;
-}
-
-nav strong {
   font-weight: 550;
+  letter-spacing: 0.06em;
 }
 
-nav button,
-.rotate {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
+header::before,
+header::after {
+  content: "";
+  height: 1px;
+  width: 2.8em;
+  background: linear-gradient(to right, transparent, currentColor);
+  opacity: 0.72;
 }
 
-nav svg {
-  width: 24px;
-  height: 24px;
-}
-
-.rotate {
-  position: absolute;
-  right: 0;
-}
-
-.rotate span {
-  display: none;
+header::after {
+  transform: scaleX(-1);
 }
 
 .dates {
@@ -225,10 +208,6 @@ nav svg {
 }
 
 @media (hover: hover) {
-  header button:hover {
-    background: color-mix(in srgb, currentColor 14%, transparent);
-  }
-
   .day:hover span {
     transform: scale(1.12);
     filter: brightness(1.25);
@@ -374,9 +353,6 @@ nav svg {
 
 [data-layout="horizontal"] header {
   margin-bottom: 1.5cqw;
-}
-
-[data-layout="horizontal"] nav {
   font-size: clamp(22px, 2.35cqw, 34px);
 }
 
@@ -405,27 +381,6 @@ nav svg {
 [data-layout="horizontal"] .day[aria-pressed="true"][aria-current]::after {
   left: auto;
   top: calc(50% + var(--diameter) / 2 + 1px);
-}
-
-@media (min-width: 860px) {
-  [data-layout="horizontal"] .rotate {
-    width: auto;
-    height: 34px;
-    padding: 0 12px;
-    gap: 7px;
-    border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
-    border-radius: 20px;
-    font-size: 13px;
-    font-weight: 550;
-  }
-
-  .rotate svg {
-    width: 17px;
-  }
-
-  [data-layout="horizontal"] .rotate span {
-    display: inline;
-  }
 }
 
 @media (max-width: 860px) {

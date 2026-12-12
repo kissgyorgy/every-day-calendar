@@ -62,8 +62,8 @@ main {
   --paper: #fffaf0;
   --rule: color-mix(in srgb, var(--ink) 18%, transparent);
   --muted: color-mix(in srgb, var(--ink) 78%, transparent);
-  --header-height: clamp(64px, 10svh, 114px);
-  --settings-height: clamp(96px, 13svh, 146px);
+  --header-height: clamp(64px, 8.5svh, 100px);
+  --settings-height: clamp(92px, 12svh, 130px);
   --available-height: calc(
     100svh - var(--header-height) - var(--settings-height)
   );
@@ -85,6 +85,8 @@ main {
 }
 
 main[data-layout="horizontal"] {
+  --header-height: clamp(64px, 10svh, 114px);
+  --settings-height: clamp(96px, 13svh, 146px);
   --board-ratio: 1.9;
   --board-width: min(
     94vw,
@@ -152,8 +154,13 @@ h1 {
 }
 
 .settings {
+  position: relative;
+  container-type: inline-size;
+  width: var(--board-width);
   min-height: var(--settings-height);
-  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(7px, 1.65vw, 12px);
   padding-top: 10px;
 }
 
@@ -244,6 +251,18 @@ h1 {
   border: 1px solid var(--rule);
 }
 
+.tool.rotate {
+  position: absolute;
+  right: 0;
+  width: auto;
+  padding: 0 16px;
+  gap: 8px;
+  border-radius: 24px;
+  background: color-mix(in srgb, var(--paper) 55%, transparent);
+  font-size: 14px;
+  font-weight: 550;
+}
+
 #colors {
   width: 294px;
   padding: 14px 18px 22px;
@@ -300,6 +319,10 @@ h1 {
     background: var(--rule);
   }
 
+  .tool.rotate:hover {
+    background: var(--paper);
+  }
+
   .theme:hover,
   .color:hover {
     transform: translateY(-2px);
@@ -350,9 +373,57 @@ h1 {
   }
 }
 
-@media (max-width: 380px) {
+@container (max-width: 730px) {
+  .tool.rotate {
+    position: static;
+    margin-left: auto;
+  }
+
+  .themes {
+    gap: 2cqw;
+  }
+}
+
+@container (max-width: 535px) {
   .themes {
     gap: 6px;
+  }
+  .theme {
+    width: 40px;
+    font-size: 12px;
+  }
+  .swatch {
+    width: 30px;
+    height: 30px;
+  }
+  .tool {
+    width: 36px;
+    height: 36px;
+  }
+  .tool.rotate {
+    padding: 0 10px;
+    gap: 5px;
+    font-size: 13px;
+  }
+  .themes::after {
+    display: none;
+  }
+}
+
+@container (max-width: 432px) {
+  .themes {
+    width: 100%;
+    justify-content: space-evenly;
+    padding-top: 20px;
+  }
+
+  .tool {
+    margin-top: 6px;
+  }
+
+  #colors {
+    position-area: none;
+    margin: auto;
   }
 }
 
