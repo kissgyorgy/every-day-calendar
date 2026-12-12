@@ -1,10 +1,10 @@
 # Every Day Calendar
 
-[Open the calendar](https://kissgyorgy.me/every-day-calendar/) and tap a date to light it up. Tap it again to undo. Switch between Year and Month for a closer look, or use the arrow keys to move between dates and Space to toggle a light.
+[Open the calendar](https://kissgyorgy.me/every-day-calendar/) and tap a date to light it up. Tap it again to undo. Use the arrows above the board to change years. With the board focused, use the arrow keys to move between dates and Space to toggle a light.
 
 ![Walnut year view with amber lights](screenshot.webp)
 
-Choose Walnut, [Simone](simone.webp), Ivory, or Dusk below the calendar controls. Simone is inspired by the bamboo frame, black circuit board, and gold touch pads on [Simone Giertz’s physical calendar](https://yetch.studio/products/every-day-goal-calendar). The palette button changes the light color independently of the theme.
+Choose Walnut, [Simone](simone.webp), Ivory, or Dusk below the board. Simone is inspired by the bamboo frame, black circuit board, and gold touch pads on [Simone Giertz’s physical calendar](https://yetch.studio/products/every-day-goal-calendar). The palette button changes the light color independently of the theme.
 
 Dates and preferences stay in your browser’s `localStorage`. Marks made in the old year view were saved under 2020 and are still available there. To use the [mobile view](mobile-screenshot.webp) as a standalone app, choose **Add to Home Screen** in your browser.
 
