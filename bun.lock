@@ -5,7 +5,7 @@
     "": {
       "name": "every-day-calendar",
       "dependencies": {
-        "@fontsource-variable/dm-sans": "^5.3.1",
+        "@fontsource-variable/dm-sans": "^6.0.0",
         "@fontsource-variable/newsreader": "^5.3.1",
         "lucide-react": "^1.91.0",
         "react": "^19.3.1",
@@ -18,7 +18,7 @@
     },
   },
   "packages": {
-    "@fontsource-variable/dm-sans": ["@fontsource-variable/dm-sans@5.3.1", "", {}, "sha512-0BcrkzE8zG/6tShi1iXIZ2HXRflTtgtKICxRGOOls/+oxrOhDRbDGdmHvRIe4DY6XcDVP6fukIQJGBSmNEygeg=="],
+    "@fontsource-variable/dm-sans": ["@fontsource-variable/dm-sans@6.0.2", "", {}, "sha512-YUmSt85eXsQp4d9QtHAVQcXWaPfL9YSSTeF2P1wIcBJZ6XbcczKXuif+/r8tW7IFpk7hgtbugrqCRNv5160fFA=="],
 
     "@fontsource-variable/newsreader": ["@fontsource-variable/newsreader@5.3.1", "", {}, "sha512-4Q0C5ZKVhL2s6H89ZGsbqdSkA7mc4mcbjw1281TLggSU5ukNrCmF4Ut+4FQmirV/uXzqJ8bw68oe6xRs+tDf3A=="],
 
